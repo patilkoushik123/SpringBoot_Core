@@ -243,8 +243,39 @@ Spring supports it, but constructor injection is generally preferred because dep
 - `@Autowired` → Tells Spring to inject a dependency.
 - `final` → Prevents reassignment of a reference after initialization.
 - `this.repository` → Refers to the instance variable.
-- `repository` → Refers to the method or constructor parameter.
+- `repository` → Refers to the method or constructor parameter
+
 
 **Final Interview Answer:**
 
 Spring supports three main types of dependency injection: Constructor Injection, Setter Injection and Field Injection. Constructor injection is generally preferred because it ensures mandatory dependencies are provided during object creation, supports final fields, and makes the class easier to test. Setter injection is useful for optional dependencies, whereas field injection directly injects dependencies into fields but is generally discouraged.
+
+
+Concept of violation of Singleton:
+
+package singleton.demo;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class AppConfig {
+
+    private static AppConfig instance;
+
+    private AppConfig() {
+        System.out.println("AppConfig created: " + this.hashCode());
+    }
+
+    public static AppConfig getInstance() {
+        if (instance == null) {
+            instance = new AppConfig();
+        }
+        return instance;
+    }
+
+    public String getDefaultCurrency() {
+        return "INR";
+    }
+}  // Here object create by spring and object create by class level are different so when we call getInstance method it still shows the instance is null,and it creates the  new instances again which violates the singleton rule.
+
+also not only instance created by class level,but even for per object also holds the same rule as class level,because spring manages in seperate container which is only related to spring and spring annotations.
